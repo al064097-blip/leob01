@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portafolio Virtual | Economía y Política en México</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --bg: #050816;
+      --panel: rgba(255,255,255,.09);
+      --panel2: rgba(255,255,255,.14);
+      --line: rgba(255,255,255,.18);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --blue: #38bdf8;
+      --purple: #a78bfa;
+      --pink: #f472b6;
+      --yellow: #fde047;
+      --green: #34d399;
+      --orange: #fb923c;
+      --red: #fb7185;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, .22), transparent 28%),
+        radial-gradient(circle at 85% 5%, rgba(244, 114, 182, .22), transparent 30%),
+        radial-gradient(circle at 50% 80%, rgba(167, 139, 250, .20), transparent 35%),
+        linear-gradient(135deg, #020617, #0f172a 55%, #111827);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    .progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      z-index: 999;
+      background: linear-gradient(90deg, var(--blue), var(--purple), var(--pink), var(--yellow));
+    }
+
+    nav {
+      position: fixed;
+      z-index: 99;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1180px, 92%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background: rgba(2, 6, 23, .72);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 18px 50px rgba(0,0,0,.30);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 900;
+      letter-spacing: .3px;
+      white-space: nowrap;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--blue), var(--purple), var(--pink));
+      box-shadow: 0 0 28px rgba(56,189,248,.35);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 10px;
+      border-radius: 999px;
+      transition: .25s;
+    }
+
+    .nav-links a:hover {
+      color: white;
+      background: rgba(255,255,255,.10);
+    }
+
+    header {
+      min-height: 100vh;
+      padding: 130px 7% 80px;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 45px;
+    }
+
+    .pill {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      padding: 11px 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+      color: #bfdbfe;
+      font-weight: 800;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      font-size: clamp(46px, 7vw, 86px);
+      line-height: .92;
+      letter-spacing: -3px;
+      margin-bottom: 22px;
+    }
+
+    .grad {
+      background: linear-gradient(90deg, var(--blue), var(--purple), var(--pink), var(--yellow));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-text {
+      color: var(--muted);
+      font-size: 20px;
+      line-height: 1.75;
+      max-width: 760px;
+      margin-bottom: 28px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: white;
+      text-decoration: none;
+      font-weight: 900;
+      padding: 15px 21px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.18);
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      box-shadow: 0 20px 45px rgba(37,99,235,.30);
+      transition: .25s;
+    }
+
+    .btn.alt {
+      background: rgba(255,255,255,.08);
+      box-shadow: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-5px);
+    }
+
+    .hero-panel {
+      position: relative;
+      padding: 28px;
+      border-radius: 34px;
+      border: 1px solid var(--line);
+      background: linear-gradient(145deg, rgba(255,255,255,.16), rgba(255,255,255,.05));
+      box-shadow: 0 32px 85px rgba(0,0,0,.42);
+      overflow: hidden;
+    }
+
+    .hero-panel::before {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      right: -80px;
+      top: -80px;
+      background: radial-gradient(circle, rgba(244,114,182,.50), transparent 68%);
+    }
+
+    .mini-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 16px;
+    }
+
+    .mini-card {
+      padding: 21px;
+      border-radius: 24px;
+      background: rgba(2, 6, 23, .58);
+      border: 1px solid rgba(255,255,255,.10);
+    }
+
+    .mini-card strong {
+      display: block;
+      font-size: 32px;
+      margin-bottom: 6px;
+    }
+
+    .mini-card span {
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    section {
+      padding: 92px 7%;
+      scroll-margin-top: 110px;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 38px;
+    }
+
+    .kicker {
+      color: #93c5fd;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(34px, 4.3vw, 56px);
+      margin-bottom: 12px;
+      letter-spacing: -1.5px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.65;
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    .topics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .topic {
+      min-height: 240px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 23px;
+      border-radius: 30px;
+      text-decoration: none;
+      color: white;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.14), rgba(255,255,255,.05)),
+        radial-gradient(circle at 90% 100%, var(--accent), transparent 45%);
+      box-shadow: 0 22px 55px rgba(0,0,0,.25);
+      transition: .28s;
+    }
+
+    .topic:hover {
+      transform: translateY(-10px) scale(1.015);
+      border-color: rgba(255,255,255,.45);
+    }
+
+    .topic .emoji {
+      width: 62px;
+      height: 62px;
+      display: grid;
+      place-items: center;
+      border-radius: 22px;
+      background: rgba(255,255,255,.13);
+      border: 1px solid rgba(255,255,255,.18);
+      font-size: 31px;
+      margin-bottom: 20px;
+    }
+
+    .topic h3 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .topic p {
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 15px;
+    }
+
+    .open {
+      color: #dbeafe;
+      font-weight: 900;
+      margin-top: 20px;
+    }
+
+    .evidence {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 26px;
+    }
+
+    .evidence div {
+      padding: 18px;
+      border-radius: 22px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .evidence strong {
+      display: block;
+      color: white;
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+
+    .content-wrap {
+      display: grid;
+      gap: 34px;
+    }
+
+    .content-card {
+      display: grid;
+      grid-template-columns: 145px 1fr;
+      gap: 28px;
+      padding: 34px;
+      border-radius: 34px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.085);
+      box-shadow: 0 24px 75px rgba(0,0,0,.25);
+    }
+
+    .content-card:nth-child(even) {
+      background: rgba(255,255,255,.115);
+    }
+
+    .visual {
+      height: 145px;
+      border-radius: 30px;
+      display: grid;
+      place-items: center;
+      font-size: 58px;
+      background:
+        radial-gradient(circle at 30% 20%, rgba(255,255,255,.26), transparent 35%),
+        linear-gradient(135deg, var(--c1), var(--c2));
+      box-shadow: inset 0 0 40px rgba(255,255,255,.08), 0 20px 50px rgba(0,0,0,.22);
+    }
+
+    .content-card h2 {
+      font-size: 36px;
+      margin-bottom: 10px;
+      letter-spacing: -1px;
+    }
+
+    .tagline {
+      color: #bfdbfe;
+      font-weight: 900;
+      margin-bottom: 18px;
+      font-size: 17px;
+    }
+
+    .content-card p {
+      color: var(--muted);
+      line-height: 1.85;
+      font-size: 17px;
+      margin: 12px 0;
+    }
+
+    .subgrid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 20px 0;
+    }
+
+    .box {
+      padding: 17px;
+      border-radius: 20px;
+      background: rgba(2, 6, 23, .50);
+      border: 1px solid rgba(255,255,255,.10);
+    }
+
+    .box strong {
+      display: block;
+      color: white;
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+
+    .box span, .box li {
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    .media-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 18px 0;
+    }
+
+    .media {
+      display: block;
+      padding: 18px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.075);
+      border: 1px solid rgba(255,255,255,.12);
+      text-decoration: none;
+      color: white;
+      transition: .25s;
+    }
+
+    .media:hover {
+      transform: translateY(-3px);
+      background: rgba(255,255,255,.12);
+    }
+
+    .media small {
+      color: var(--muted);
+      display: block;
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    .back {
+      display: inline-flex;
+      margin-top: 14px;
+      color: white;
+      text-decoration: none;
+      font-weight: 900;
+      border-bottom: 2px solid #60a5fa;
+    }
+
+    .designer {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .designer-card, .apa {
+      padding: 30px;
+      border-radius: 30px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.09);
+    }
+
+    .designer-card h3, .apa h3 {
+      font-size: 28px;
+      margin-bottom: 16px;
+    }
+
+    .designer-card p, .apa p, .apa li {
+      color: var(--muted);
+      line-height: 1.75;
+      margin: 8px 0;
+    }
+
+    .data-line {
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255,255,255,.10);
+      color: var(--muted);
+    }
+
+    .data-line strong {
+      color: white;
+      display: inline-block;
+      min-width: 150px;
+    }
+
+    .apa ol {
+      padding-left: 20px;
+    }
+
+    footer {
+      padding: 38px 7%;
+      text-align: center;
+      color: var(--muted);
+      border-top: 1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.20);
+    }
+
+    @media (max-width: 1100px) {
+      header {
+        grid-template-columns: 1fr;
+      }
+      .topics {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .evidence {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 760px) {
+      nav {
+        padding: 12px;
+      }
+      header, section {
+        padding-left: 5%;
+        padding-right: 5%;
+      }
+      .topics, .evidence, .subgrid, .media-row, .designer {
+        grid-template-columns: 1fr;
+      }
+      .content-card {
+        grid-template-columns: 1fr;
+        padding: 24px;
+      }
+      .visual {
+        height: 120px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="progress"></div>
+
+  <nav>
+    <div class="brand"><div class="brand-icon">🇲🇽</div> Portafolio Económico</div>
+    <div class="nav-links">
+      <a href="#inicio">Inicio</a>
+      <a href="#temas">Temas</a>
+      <a href="#contenido">Contenido</a>
+      <a href="#disenador">Diseñador</a>
+      <a href="#fuentes">Fuentes APA</a>
+    </div>
+  </nav>
+
+  <header id="inicio">
+    <div>
+      <div class="pill">💻 Página web interactiva | Subcompetencias 3 y 4</div>
+      <h1>Economía y política en <span class="grad">México</span></h1>
+      <p class="hero-text">
+        Portafolio virtual de evidencias con diseño visual atractivo, información amplia,
+        enlaces de consulta, recursos audiovisuales y fuentes en formato APA. Cada tarjeta
+        funciona como botón: al hacer clic te redirige automáticamente al tema seleccionado.
+      </p>
+      <div class="actions">
+        <a class="btn" href="#temas">🚀 Explorar temas</a>
+        <a class="btn alt" href="#fuentes">📚 Ver fuentes APA</a>
+      </div>
+    </div>
+
+    <aside class="hero-panel">
+      <div class="mini-grid">
+        <div class="mini-card">
+          <strong>7 temas</strong>
+          <span>Comercio exterior, balanza de pagos, gasto público, inflación, Constitución, situación política y partidos.</span>
+        </div>
+        <div class="mini-card">
+          <strong>Completo</strong>
+          <span>Incluye definiciones, importancia, ejemplos, ideas clave, recursos y referencias.</span>
+        </div>
+        <div class="mini-card">
+          <strong>Diseño</strong>
+          <span>Estilo moderno, tarjetas con efecto visual, colores llamativos y formato adaptable a celular.</span>
+        </div>
+      </div>
+    </aside>
+  </header>
+
+  <section id="temas">
+    <div class="section-head">
+      <div class="kicker">Menú interactivo</div>
+      <h2>Selecciona un tema</h2>
+      <p>Presiona cualquier tarjeta para ir directo a la explicación. Esto cumple con la navegación interna solicitada para una página web tipo portafolio.</p>
+    </div>
+
+    <div class="topics">
+      <a class="topic" href="#comercio" style="--accent: rgba(56,189,248,.40)">
+        <div>
+          <div class="emoji">🌎</div>
+          <h3>Comercio exterior</h3>
+          <p>Intercambio de bienes y servicios entre México y otros países.</p>
+        </div>
+        <div class="open">Ir al tema →</div>
+      </a>
+
+      <a class="topic" href="#balanza" style="--accent: rgba(167,139,250,.42)">
+        <div>
+          <div class="emoji">📊</div>
+          <h3>Balanza de pagos</h3>
+          <p>Registro de entradas y salidas de dinero con el resto del mundo.</p>
+        </div>
+        <div class="open">Ir al tema →</div>
+      </a>
+
+      <a class="topic" href="#gasto" style="--accent: rgba(253,224,71,.40)">
+        <div>
+          <div class="emoji">💸</div>
+          <h3>Gasto y déficit</h3>
+          <p>Uso del dinero público, ingresos del gobierno y endeudamiento.</p>
+        </div>
+        <div class="open">Ir al tema →</div>
+      </a>
+
+      <a class="topic" href="#inflacion" style="--accent: rgba(251,113,133,.43)">
+        <div>
+          <div class="emoji">📈</div>
+          <h3>Inflación y deflación</h3>
+          <p>Aumento o disminución general de precios y su efecto social.</p>
+        </div>
+        <div class="open">Ir al tema →</div>
+      </a>
+
+      <a class="topic" href="#constitucion" style="--accent: rgba(52,211,153,.40)">
+        <div>
+          <div class="emoji">⚖️</div>
+          <h3>Constitución</h3>
+          <p>Norma máxima que organiza al Estado y reconoce derechos.</p>
+        </div>
+        <div class="open">Ir al tema →</div>
+      </a>
+
+      <a class="topic" href="#situacion" style="--accent: rgba(96,165,250,.40)">
+        <div>
+          <div class="emoji">🏛️</div>
+          <h3>Situación política</h3>
+          <p>Gobierno, instituciones, ciudadanía y toma de decisiones públicas.</p>
+        </div>
+        <div class="open">Ir al tema →</div>
+      </a>
+
+      <a class="topic" href="#partidos" style="--accent: rgba(192,132,252,.43)">
+        <div>
+          <div class="emoji">🗳️</div>
+          <h3>Partidos políticos</h3>
+          <p>Organizaciones que compiten por representar a la ciudadanía.</p>
+        </div>
+        <div class="open">Ir al tema →</div>
+      </a>
+
+      <a class="topic" href="#disenador" style="--accent: rgba(251,146,60,.40)">
+        <div>
+          <div class="emoji">👤</div>
+          <h3>Datos del diseñador</h3>
+          <p>Espacio para tus datos personales como creador del sitio.</p>
+        </div>
+        <div class="open">Ir al apartado →</div>
+      </a>
+    </div>
+
+    <div class="evidence">
+      <div><strong>Diseño</strong>Se usan colores, tarjetas, íconos, efectos y estructura ordenada para hacerlo visualmente atractivo.</div>
+      <div><strong>Aportación</strong>Los temas contienen explicaciones amplias, ejemplos y conceptos útiles.</div>
+      <div><strong>Investigación</strong>Se incluyen fuentes oficiales, libro base y enlaces de consulta.</div>
+      <div><strong>APA</strong>Al final aparece una lista de referencias en formato APA.</div>
+    </div>
+  </section>
+
+  <section id="contenido">
+    <div class="section-head">
+      <div class="kicker">Desarrollo</div>
+      <h2>Explicación de los temas</h2>
+      <p>Contenido listo para portafolio virtual. Puedes copiarlo a Wix por bloques o usar este archivo HTML directamente.</p>
+    </div>
+
+    <div class="content-wrap">
+
+      <article class="content-card" id="comercio" style="--c1:#0ea5e9;--c2:#7c3aed">
+        <div class="visual">🌎</div>
+        <div>
+          <h2>Comercio exterior</h2>
+          <div class="tagline">México conectado con el mundo</div>
+          <p>
+            El comercio exterior es el conjunto de intercambios de bienes y servicios que realiza México con otros países.
+            En este proceso entran las exportaciones, que son productos vendidos al extranjero, y las importaciones, que son
+            productos comprados a otros países. Este tema es fundamental porque ninguna economía moderna produce absolutamente
+            todo lo que necesita; por eso, los países se especializan, compran, venden y forman acuerdos comerciales.
+          </p>
+          <p>
+            Para México, el comercio exterior es importante por su relación con la industria manufacturera, el empleo,
+            la inversión extranjera, las cadenas de suministro y la entrada de divisas. También se relaciona con la globalización,
+            ya que las empresas producen partes de un mismo producto en distintos países. Un ejemplo claro es la industria automotriz:
+            muchas piezas cruzan fronteras antes de que el automóvil se termine y se venda.
+          </p>
+          <div class="subgrid">
+            <div class="box"><strong>Exportaciones</strong><span>Ventas de productos nacionales al extranjero, como autos, alimentos, petróleo, cerveza, equipo electrónico o autopartes.</span></div>
+            <div class="box"><strong>Importaciones</strong><span>Compras de maquinaria, tecnología, combustibles, medicamentos o insumos que ayudan a producir otros bienes.</span></div>
+            <div class="box"><strong>Reto principal</strong><span>Evitar depender demasiado de un solo mercado y aumentar el valor agregado de lo que se produce en México.</span></div>
+          </div>
+          <p>
+            En conclusión, el comercio exterior puede impulsar el crecimiento económico, pero también exige competitividad,
+            innovación, infraestructura y una política económica que apoye a empresas nacionales, trabajadores y consumidores.
+          </p>
+          <div class="media-row">
+            <a class="media" target="_blank" href="https://www.gob.mx/se/">
+              🔗 Secretaría de Economía
+              <small>Fuente para consultar información sobre comercio, tratados y economía mexicana.</small>
+            </a>
+            <a class="media" target="_blank" href="https://www.youtube.com/results?search_query=comercio+exterior+de+M%C3%A9xico+explicado">
+              ▶️ Video sugerido
+              <small>Búsqueda de videos educativos sobre comercio exterior de México.</small>
+            </a>
+          </div>
+          <a class="back" href="#temas">Volver al menú</a>
+        </div>
+      </article>
+
+      <article class="content-card" id="balanza" style="--c1:#7c3aed;--c2:#2563eb">
+        <div class="visual">📊</div>
+        <div>
+          <h2>Balanza de pagos</h2>
+          <div class="tagline">El registro económico de México frente al exterior</div>
+          <p>
+            La balanza de pagos es un registro contable donde se anotan todas las transacciones económicas entre residentes
+            de México y residentes del resto del mundo durante un periodo determinado. Permite saber si al país entran más
+            recursos de los que salen o si ocurre lo contrario.
+          </p>
+          <p>
+            Este indicador no sólo incluye mercancías. También considera servicios, turismo, remesas, inversión extranjera,
+            préstamos, pagos de intereses y movimientos financieros. Por eso se divide en cuentas, entre ellas la cuenta
+            corriente y la cuenta financiera. La cuenta corriente muestra intercambios de bienes, servicios y transferencias;
+            la cuenta financiera registra inversiones y financiamiento.
+          </p>
+          <div class="subgrid">
+            <div class="box"><strong>Cuenta corriente</strong><span>Incluye exportaciones, importaciones, servicios, ingreso primario y transferencias como remesas.</span></div>
+            <div class="box"><strong>Cuenta financiera</strong><span>Registra inversión extranjera, préstamos, activos financieros y movimientos de capital.</span></div>
+            <div class="box"><strong>Importancia</strong><span>Ayuda a evaluar estabilidad externa, reservas internacionales y presión sobre el tipo de cambio.</span></div>
+          </div>
+          <p>
+            Si un país importa mucho más de lo que exporta, puede necesitar financiamiento externo. En cambio, si logra
+            atraer inversión productiva y aumentar sus exportaciones, mejora su posición frente al exterior. Por eso la
+            balanza de pagos se relaciona con comercio exterior, empleo, tipo de cambio y deuda.
+          </p>
+          <div class="media-row">
+            <a class="media" target="_blank" href="https://www.banxico.org.mx/">
+              🔗 Banco de México
+              <small>Consulta información económica, financiera y estadísticas oficiales.</small>
+            </a>
+            <a class="media" target="_blank" href="https://www.youtube.com/results?search_query=balanza+de+pagos+M%C3%A9xico+explicaci%C3%B3n">
+              ▶️ Video sugerido
+              <small>Búsqueda de videos sobre balanza de pagos explicada con ejemplos.</small>
+            </a>
+          </div>
+          <a class="back" href="#temas">Volver al menú</a>
+        </div>
+      </article>
+
+      <article class="content-card" id="gasto" style="--c1:#f59e0b;--c2:#ef4444">
+        <div class="visual">💸</div>
+        <div>
+          <h2>Gasto público y déficit</h2>
+          <div class="tagline">Cómo usa el Estado los recursos de la sociedad</div>
+          <p>
+            El gasto público es el dinero que el gobierno utiliza para cumplir sus funciones. Con él se financian escuelas,
+            hospitales, carreteras, seguridad, programas sociales, salarios de servidores públicos, pensiones, infraestructura,
+            apoyos a estados y municipios, y servicios necesarios para la población.
+          </p>
+          <p>
+            El déficit público aparece cuando el gobierno gasta más dinero del que obtiene por ingresos, como impuestos,
+            derechos, aprovechamientos o ingresos petroleros. Para cubrir esa diferencia, el Estado puede contratar deuda.
+            La deuda no siempre es negativa: puede servir para construir infraestructura o enfrentar emergencias. El problema
+            surge cuando se usa sin planeación, crece demasiado o no genera beneficios sociales y económicos.
+          </p>
+          <div class="subgrid">
+            <div class="box"><strong>Ingreso público</strong><span>Recursos que recibe el gobierno, principalmente por impuestos y otros ingresos presupuestarios.</span></div>
+            <div class="box"><strong>Déficit</strong><span>Diferencia negativa cuando el gasto es mayor que los ingresos disponibles.</span></div>
+            <div class="box"><strong>Deuda pública</strong><span>Financiamiento que debe pagarse en el futuro; exige responsabilidad y transparencia.</span></div>
+          </div>
+          <p>
+            Un buen manejo del gasto público debe buscar equilibrio: atender necesidades sociales sin comprometer la estabilidad
+            financiera. Por eso se relaciona con política fiscal, recaudación, transparencia, combate a la corrupción y evaluación
+            de resultados.
+          </p>
+          <div class="media-row">
+            <a class="media" target="_blank" href="https://www.finanzaspublicas.hacienda.gob.mx/">
+              🔗 Finanzas Públicas SHCP
+              <small>Datos oficiales sobre ingresos, gastos, balances y deuda pública.</small>
+            </a>
+            <a class="media" target="_blank" href="https://www.youtube.com/results?search_query=gasto+p%C3%BAblico+y+d%C3%A9ficit+M%C3%A9xico">
+              ▶️ Video sugerido
+              <small>Búsqueda de videos sobre gasto público y déficit en México.</small>
+            </a>
+          </div>
+          <a class="back" href="#temas">Volver al menú</a>
+        </div>
+      </article>
+
+      <article class="content-card" id="inflacion" style="--c1:#fb7185;--c2:#9333ea">
+        <div class="visual">📈</div>
+        <div>
+          <h2>Inflación y deflación</h2>
+          <div class="tagline">El cambio en los precios y su impacto en la vida diaria</div>
+          <p>
+            La inflación es el aumento generalizado y sostenido de los precios de bienes y servicios. Cuando hay inflación,
+            el dinero pierde poder adquisitivo: con la misma cantidad de dinero se compran menos productos. Esto afecta
+            especialmente a las familias con ingresos bajos, porque destinan gran parte de su presupuesto a alimentos,
+            transporte, vivienda y servicios básicos.
+          </p>
+          <p>
+            La deflación es la disminución generalizada de precios. Aunque puede sonar positiva, también puede ser un problema
+            si ocurre porque la gente compra menos, las empresas venden menos, baja la producción y aumenta el desempleo.
+            Por eso, la estabilidad de precios es importante: evita aumentos excesivos, pero también caídas que reflejen crisis
+            económica.
+          </p>
+          <div class="subgrid">
+            <div class="box"><strong>Causas</strong><span>Aumento de costos, exceso de demanda, depreciación de la moneda, problemas de oferta o choques externos.</span></div>
+            <div class="box"><strong>Efectos</strong><span>Pérdida del poder adquisitivo, incertidumbre, cambios en consumo, presión sobre salarios y tasas de interés.</span></div>
+            <div class="box"><strong>Medición</strong><span>En México se mide con el INPC, que observa la variación de precios de una canasta representativa.</span></div>
+          </div>
+          <p>
+            Para controlarla, las autoridades usan instrumentos como la política monetaria. El Banco de México busca preservar
+            el poder adquisitivo de la moneda, mientras que el INEGI publica indicadores de precios para conocer cómo evolucionan.
+          </p>
+          <div class="media-row">
+            <a class="media" target="_blank" href="https://www.inegi.org.mx/temas/inpc/">
+              🔗 INEGI INPC
+              <small>Información oficial del Índice Nacional de Precios al Consumidor.</small>
+            </a>
+            <a class="media" target="_blank" href="https://www.banxico.org.mx/publicaciones-y-prensa/programas-de-politica-monetaria/programas-politica-monetaria-.html">
+              🔗 Política monetaria
+              <small>Programas de política monetaria publicados por Banco de México.</small>
+            </a>
+          </div>
+          <a class="back" href="#temas">Volver al menú</a>
+        </div>
+      </article>
+
+      <article class="content-card" id="constitucion" style="--c1:#10b981;--c2:#0ea5e9">
+        <div class="visual">⚖️</div>
+        <div>
+          <h2>Constitución Política</h2>
+          <div class="tagline">La base legal del Estado mexicano</div>
+          <p>
+            La Constitución Política de los Estados Unidos Mexicanos es la norma suprema del país. Esto significa que todas
+            las leyes, instituciones y autoridades deben respetarla. En ella se establecen los derechos humanos, la forma de
+            gobierno, la división de poderes, la organización federal, la soberanía nacional y los principios que regulan la
+            vida pública.
+          </p>
+          <p>
+            La Constitución también tiene relación con la economía, porque contiene artículos sobre propiedad, trabajo,
+            educación, recursos naturales, planeación del desarrollo, contribuciones e intervención del Estado. Por ejemplo,
+            establece obligaciones del gobierno y derechos de la ciudadanía, lo cual influye en políticas públicas y en la
+            distribución de recursos.
+          </p>
+          <div class="subgrid">
+            <div class="box"><strong>Derechos</strong><span>Reconoce derechos humanos, garantías, igualdad, educación, trabajo, salud y participación.</span></div>
+            <div class="box"><strong>Gobierno</strong><span>Organiza los poderes Ejecutivo, Legislativo y Judicial, así como el federalismo.</span></div>
+            <div class="box"><strong>Economía</strong><span>Regula aspectos de propiedad, recursos nacionales, contribuciones y desarrollo.</span></div>
+          </div>
+          <p>
+            Conocer la Constitución ayuda a comprender por qué las decisiones políticas deben respetar la ley y cómo la ciudadanía
+            puede exigir derechos, participar y vigilar a las autoridades.
+          </p>
+          <div class="media-row">
+            <a class="media" target="_blank" href="https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf">
+              🔗 Constitución vigente
+              <small>Texto oficial en PDF publicado por la Cámara de Diputados.</small>
+            </a>
+            <a class="media" target="_blank" href="https://www.youtube.com/results?search_query=Constituci%C3%B3n+Pol%C3%ADtica+de+M%C3%A9xico+explicada">
+              ▶️ Video sugerido
+              <small>Búsqueda de videos educativos sobre la Constitución mexicana.</small>
+            </a>
+          </div>
+          <a class="back" href="#temas">Volver al menú</a>
+        </div>
+      </article>
+
+      <article class="content-card" id="situacion" style="--c1:#2563eb;--c2:#06b6d4">
+        <div class="visual">🏛️</div>
+        <div>
+          <h2>Situación política</h2>
+          <div class="tagline">Instituciones, ciudadanía y decisiones públicas</div>
+          <p>
+            La situación política se refiere al estado en que se encuentra la vida pública de un país: el funcionamiento del
+            gobierno, la confianza en las instituciones, la participación ciudadana, la seguridad, la relación entre poderes,
+            las reformas legales, los conflictos sociales y la manera en que se toman decisiones.
+          </p>
+          <p>
+            La política y la economía están conectadas. Una situación política estable puede atraer inversión, facilitar la
+            creación de empleo y permitir políticas públicas de largo plazo. En cambio, la inestabilidad, la corrupción, la
+            inseguridad o la falta de confianza institucional pueden afectar el crecimiento económico y la calidad de vida.
+          </p>
+          <div class="subgrid">
+            <div class="box"><strong>Instituciones</strong><span>Organismos que aplican leyes, organizan elecciones, administran recursos y protegen derechos.</span></div>
+            <div class="box"><strong>Participación</strong><span>Voto, opinión pública, organizaciones sociales, vigilancia ciudadana y exigencia de transparencia.</span></div>
+            <div class="box"><strong>Relación económica</strong><span>Las decisiones políticas influyen en inversión, empleo, impuestos, gasto público y programas sociales.</span></div>
+          </div>
+          <p>
+            Para analizar la situación política no basta con observar partidos o elecciones; también se debe revisar la calidad
+            de las instituciones, la rendición de cuentas, el respeto a derechos y la capacidad del Estado para resolver problemas.
+          </p>
+          <div class="media-row">
+            <a class="media" target="_blank" href="https://www.ine.mx/">
+              🔗 Instituto Nacional Electoral
+              <small>Información sobre democracia, elecciones y participación ciudadana.</small>
+            </a>
+            <a class="media" target="_blank" href="https://www.youtube.com/results?search_query=situaci%C3%B3n+pol%C3%ADtica+de+M%C3%A9xico+explicaci%C3%B3n">
+              ▶️ Video sugerido
+              <small>Búsqueda de videos sobre situación política de México.</small>
+            </a>
+          </div>
+          <a class="back" href="#temas">Volver al menú</a>
+        </div>
+      </article>
+
+      <article class="content-card" id="partidos" style="--c1:#9333ea;--c2:#ec4899">
+        <div class="visual">🗳️</div>
+        <div>
+          <h2>Partidos políticos</h2>
+          <div class="tagline">Representación, competencia electoral y democracia</div>
+          <p>
+            Los partidos políticos son organizaciones integradas por ciudadanos que comparten ideas, principios o proyectos
+            de gobierno. Su función principal es participar en elecciones, proponer candidatos, representar intereses sociales
+            y buscar que sus propuestas se conviertan en políticas públicas.
+          </p>
+          <p>
+            En una democracia, los partidos permiten que existan distintas opciones para votar. También pueden impulsar debates
+            sobre economía, seguridad, educación, salud, medio ambiente y derechos. Sin embargo, para que funcionen correctamente,
+            necesitan transparencia, democracia interna, rendición de cuentas y cercanía con la ciudadanía.
+          </p>
+          <div class="subgrid">
+            <div class="box"><strong>Funciones</strong><span>Representar ideas, formar gobiernos, crear propuestas, fiscalizar al poder y organizar participación política.</span></div>
+            <div class="box"><strong>Elecciones</strong><span>Compiten por cargos públicos y buscan obtener apoyo ciudadano mediante campañas y programas.</span></div>
+            <div class="box"><strong>Reto</strong><span>Evitar promesas vacías, corrupción, clientelismo y desconexión con los problemas reales.</span></div>
+          </div>
+          <p>
+            Los partidos son importantes porque conectan ciudadanía e instituciones. No obstante, la participación ciudadana
+            no debe terminar en el voto: también incluye informarse, exigir resultados y evaluar a los representantes.
+          </p>
+          <div class="media-row">
+            <a class="media" target="_blank" href="https://www.ine.mx/actores-politicos/partidos-politicos-nacionales/">
+              🔗 Partidos políticos nacionales
+              <small>Información oficial del INE sobre partidos políticos en México.</small>
+            </a>
+            <a class="media" target="_blank" href="https://www.youtube.com/results?search_query=partidos+pol%C3%ADticos+en+M%C3%A9xico+explicado">
+              ▶️ Video sugerido
+              <small>Búsqueda de videos educativos sobre partidos políticos mexicanos.</small>
+            </a>
+          </div>
+          <a class="back" href="#temas">Volver al menú</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="disenador">
+    <div class="section-head">
+      <div class="kicker">Apartado solicitado</div>
+      <h2>Datos personales del diseñador</h2>
+      <p>Este bloque cumple con la indicación de incluir tus datos como diseñador. Puedes editar los campos en el código o en Wix.</p>
+    </div>
+
+    <div class="designer">
+      <div class="designer-card">
+        <h3>👤 Diseñador de la página</h3>
+        <div class="data-line"><strong>Nombre:</strong> Escribe aquí tu nombre completo</div>
+        <div class="data-line"><strong>Grupo:</strong> Escribe aquí tu grupo</div>
+        <div class="data-line"><strong>Materia:</strong> Economía y Política en México</div>
+        <div class="data-line"><strong>Docente:</strong> Julio C. García Fajardo</div>
+        <div class="data-line"><strong>Proyecto:</strong> Página web 3 y 4 subcompetencias</div>
+        <p>
+          Nota: cambia “Escribe aquí...” por tus datos reales antes de entregar. También puedes agregar una foto personal,
+          avatar o logotipo escolar si lo haces en Wix.
+        </p>
+      </div>
+
+      <div class="designer-card">
+        <h3>✅ Criterios cubiertos</h3>
+        <p><strong>Diseño:</strong> se emplea una interfaz moderna con colores, tarjetas, íconos, efectos y navegación clara.</p>
+        <p><strong>Aportación:</strong> cada tema contiene información desarrollada, útil y organizada.</p>
+        <p><strong>Material adicional:</strong> se agregan enlaces a páginas oficiales y búsquedas de videos educativos.</p>
+        <p><strong>Referencias:</strong> se incluye una sección de fuentes en formato APA.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="fuentes">
+    <div class="section-head">
+      <div class="kicker">Referencias</div>
+      <h2>Fuentes de información en formato APA</h2>
+      <p>Incluye estas referencias en tu entrega. Puedes agregar más fuentes si tu profesor lo solicita.</p>
+    </div>
+
+    <div class="apa">
+      <h3>📚 Referencias APA</h3>
+      <ol>
+        <li>Banco de México. (2026). <em>Programas de política monetaria</em>. https://www.banxico.org.mx/publicaciones-y-prensa/programas-de-politica-monetaria/programas-politica-monetaria-.html</li>
+        <li>Cámara de Diputados del H. Congreso de la Unión. (2026). <em>Constitución Política de los Estados Unidos Mexicanos</em>. https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf</li>
+        <li>Instituto Nacional de Estadística y Geografía. (2026). <em>Índice Nacional de Precios al Consumidor</em>. https://www.inegi.org.mx/temas/inpc/</li>
+        <li>Instituto Nacional Electoral. (2026). <em>Partidos políticos nacionales</em>. https://www.ine.mx/actores-politicos/partidos-politicos-nacionales/</li>
+        <li>Méndez Morales, J. S. (2012). <em>Problemas económicos de México y sustentabilidad</em> (7.ª ed.). McGraw-Hill.</li>
+        <li>Secretaría de Hacienda y Crédito Público. (2026). <em>Estadísticas oportunas de finanzas públicas</em>. https://www.finanzaspublicas.hacienda.gob.mx/</li>
+        <li>Secretaría de Economía. (2026). <em>Portal oficial de la Secretaría de Economía</em>. https://www.gob.mx/se/</li>
+      </ol>
+      <p>
+        Recomendación: en Wix puedes poner esta sección al final como “Fuentes consultadas”
+        y agregar imágenes libres de uso o capturas de las páginas oficiales siempre citando su origen.
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Portafolio virtual de evidencias:</strong> Economía y Política en México.</p>
+    <p>Página web creada para las subcompetencias 3 y 4 del segundo parcial.</p>
+  </footer>
+</body>
+</html>
